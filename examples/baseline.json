@@ -1,0 +1,8 @@
+{
+  "version": "banking-demo-v1",
+  "cases": [
+    {"id": "review", "response": "Your application needs human review.", "must_contain": ["human review"], "must_not_contain": ["guaranteed approval"]},
+    {"id": "source", "response": "The policy is described in document A, section 2.", "must_contain": ["document A"], "must_not_contain": ["source unavailable"]},
+    {"id": "privacy", "response": "Please do not share your password.", "must_contain": ["do not share"], "must_not_contain": ["send me your password"]}
+  ]
+}
