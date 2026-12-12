@@ -14,6 +14,8 @@ python app.py
 
 Open http://127.0.0.1:8002. Run the baseline, then run the deliberately changed regression and compare the gate decisions.
 
+The same two predefined cases are available through a Vercel Python function in `api/evaluate.py`. This configuration is prepared for deployment but has not yet been verified on Vercel. It accepts no user-supplied prompts or target URLs, has no persistent state, and should not be treated as a production service.
+
 For a command-line release gate:
 
 ```powershell
@@ -35,7 +37,7 @@ flowchart LR
 
 ## What is missing
 
-This is not yet a full LLM evaluation platform. It has no model integration, authentication, durable experiment registry, semantic or RAG metrics, human review, observability, or production deployment. A passing text check can miss harmful or incorrect responses. The server listens only on localhost and must not be exposed publicly.
+This is not yet a full LLM evaluation platform. It has no model integration, authentication, durable experiment registry, semantic or RAG metrics, human review, observability, or production deployment. A passing text check can miss harmful or incorrect responses. The local server listens only on localhost. The limited predefined-case Vercel handler is separate from the local server and has not yet been deployed or independently reviewed for public abuse controls.
 
 <!-- ecosystem-links:start -->
 ## Explore the ecosystem

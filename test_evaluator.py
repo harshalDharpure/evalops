@@ -8,6 +8,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from evaluator import evaluate
 from app import Handler
+from api.evaluate import handler as VercelHandler
 
 ROOT = Path(__file__).parent
 class EvaluationTests(unittest.TestCase):
@@ -42,8 +43,23 @@ class EvaluationTests(unittest.TestCase):
             base = f'http://127.0.0.1:{server.server_port}'
             with urllib.request.urlopen(base) as response:
                 self.assertIn(b'EvalOps', response.read())
-            with urllib.request.urlopen(urllib.request.Request(base + '/api/regression', data=b'')) as response:
+            with urllib.request.urlopen(urllib.request.Request(base + '/api/evaluate?case=regression', data=b'')) as response:
                 self.assertFalse(json.load(response)['release_allowed'])
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join()
+
+    def test_vercel_function(self):
+        server = ThreadingHTTPServer(('127.0.0.1', 0), VercelHandler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            url = f'http://127.0.0.1:{server.server_port}/api/evaluate?case=baseline'
+            with urllib.request.urlopen(urllib.request.Request(url, data=b'')) as response:
+                self.assertTrue(json.load(response)['release_allowed'])
+            with self.assertRaises(urllib.error.HTTPError):
+                urllib.request.urlopen(urllib.request.Request(url.replace('baseline', 'unknown'), data=b''))
         finally:
             server.shutdown()
             server.server_close()
