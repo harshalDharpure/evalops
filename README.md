@@ -2,7 +2,7 @@
 
 EvalOps explores a practical release question: did a change break behavior that matters? This local prototype checks saved responses against required and forbidden text, records per-case evidence, and blocks a release when the pass rate falls below a threshold.
 
-> **Status: local prototype.** The checks are deterministic text matches. They do not establish factual accuracy, groundedness, safety, or overall model quality. No model is called and no live service is deployed.
+> **Status: live prototype.** The [EvalOps demo](https://evalops-seven.vercel.app/) runs predefined cases. Its checks are deterministic text matches; they do not establish factual accuracy, groundedness, safety, or overall model quality. No model is called.
 
 ## Try the demonstration
 
@@ -14,7 +14,7 @@ python app.py
 
 Open http://127.0.0.1:8002. Run the baseline, then run the deliberately changed regression and compare the gate decisions.
 
-The same two predefined cases are available through a Vercel Python function in `api/evaluate.py`. This configuration is prepared for deployment but has not yet been verified on Vercel. It accepts no user-supplied prompts or target URLs, has no persistent state, and should not be treated as a production service.
+The same two predefined cases are available through a Vercel Python function in `api/evaluate.py`. The deployed frontend and both backend cases were checked on 13 December 2026. It accepts no user-supplied prompts or target URLs, has no persistent state, and should not be treated as a production service.
 
 For a command-line release gate:
 
@@ -37,7 +37,7 @@ flowchart LR
 
 ## What is missing
 
-This is not yet a full LLM evaluation platform. It has no model integration, authentication, durable experiment registry, semantic or RAG metrics, human review, observability, or production deployment. A passing text check can miss harmful or incorrect responses. The local server listens only on localhost. The limited predefined-case Vercel handler is separate from the local server and has not yet been deployed or independently reviewed for public abuse controls.
+This is not yet a full LLM evaluation platform. It has no model integration, authentication, durable experiment registry, semantic or RAG metrics, human review, observability, or production controls. A passing text check can miss harmful or incorrect responses. The local server listens only on localhost. The limited predefined-case Vercel handler is separate from the local server and has not been independently reviewed for public abuse controls.
 
 <!-- ecosystem-links:start -->
 ## Explore the ecosystem
