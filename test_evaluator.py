@@ -42,7 +42,7 @@ class EvaluationTests(unittest.TestCase):
         try:
             base = f'http://127.0.0.1:{server.server_port}'
             with urllib.request.urlopen(base) as response:
-                self.assertIn(b'EvalOps', response.read())
+                self.assertIn(b'EvalGuard AI', response.read())
             with urllib.request.urlopen(urllib.request.Request(base + '/api/evaluate?case=regression', data=b'')) as response:
                 self.assertFalse(json.load(response)['release_allowed'])
         finally:
