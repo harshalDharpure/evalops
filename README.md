@@ -8,6 +8,8 @@ EvalGuard AI — Response Evaluation explores a practical release question: did 
 
 Python 3.10 or newer is required; there are no external dependencies.
 
+The evaluation logic lives in `evaluation/engine.py`, while `evaluation/cli.py` handles command-line input and exit status. `evaluator.py` preserves the existing import and command entry point; `api/evaluate.py` serves the predefined web cases. Tests cover the CLI, local HTTP server and serverless handler.
+
 ```powershell
 python app.py
 ```
